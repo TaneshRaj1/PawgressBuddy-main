@@ -16,7 +16,9 @@ function TaskForm({ pool, onAddTask }) {
     if (name.length < 3) return setError("Task name needs at least 3 characters.");
     if (pool.some((t) => t.title.toLowerCase() === name.toLowerCase()))
       return setError("That task is already in your pool.");
-    if (exp < 10 || exp > 100) return setError("XP must be between 10 and 100.");
+    if (Number.isNaN(Number(exp)) || Number(exp) < 10 || Number(exp) > 100) {
+  return setError("XP must be a number between 10 and 100.");
+}
 
     onAddTask({ title: name, category: category, exp: Number(exp) });
     setTitle("");

@@ -29,6 +29,9 @@ function App() {
   function handleAddTask(task) {
     setPool((p) => [...p, { ...task, id: Date.now() }]);
   }
+  function handleDeleteTask(id) {
+  setPool((p) => p.filter((t) => t.id !== id));
+}
 
   return (
     <div className="app">
@@ -41,6 +44,14 @@ function App() {
         <TaskPoolPage pool={pool} onAddTask={handleAddTask} />
       )}
       {view === "history" && <HistoryPage history={history} />}
+      
+      {view === "pool" && (
+        <TaskPoolPage
+          pool={pool}
+          onAddTask={handleAddTask}
+          onDeleteTask={handleDeleteTask}
+        />
+      )}
     </div>
   );
 }
