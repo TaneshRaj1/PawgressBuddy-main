@@ -1,21 +1,20 @@
+// STUDENT 1 (Tanesh): buttons to switch pages
+// view = current page, onChangeView = function from App to change it
 function Navbar({ view, onChangeView }) {
-  const links = [
-    { id: "home", label: "My pet" },
-    { id: "pool", label: "Task pool" },
-    { id: "history", label: "History" },
-  ];
   return (
     <nav className="nav">
-      {links.map((link) => (
-        <button
-          key={link.id}
-          className={view === link.id ? "active" : ""}
-          onClick={() => onChangeView(link.id)}
-        >
-          {link.label}
-        </button>
-      ))}
+      {/* the current page's button gets the "active" style */}
+      <button className={view === "home" ? "active" : ""} onClick={() => onChangeView("home")}>
+        My pet
+      </button>
+      <button className={view === "pool" ? "active" : ""} onClick={() => onChangeView("pool")}>
+        Task pool
+      </button>
+      <button className={view === "history" ? "active" : ""} onClick={() => onChangeView("history")}>
+        History
+      </button>
     </nav>
   );
 }
+
 export default Navbar;
