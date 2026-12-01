@@ -1,6 +1,7 @@
 // STUDENT 3 (Faris): add, filter and remove tasks in the pool
 import { useState } from "react";
 import TaskForm from "../components/TaskForm";
+import TaskCard from "../components/TaskCard";
 
 function TaskPoolPage({ pool, onAddTask, onDeleteTask }) {
   // which category filter is selected
@@ -29,14 +30,7 @@ function TaskPoolPage({ pool, onAddTask, onDeleteTask }) {
 
       <ul className="list">
         {shown.map((t) => (
-          <li key={t.id} className="card task">
-            <div>
-              <h3>{t.title}</h3>
-              <span className="tag">{t.category}</span>{" "}
-              <span className="xp">+{t.exp} XP</span>
-            </div>
-            <button className="btn btn-ghost" onClick={() => onDeleteTask(t.id)}>Remove</button>
-          </li>
+          <TaskCard key={t.id} task={t} onDeleteTask={onDeleteTask} />
         ))}
       </ul>
     </>
