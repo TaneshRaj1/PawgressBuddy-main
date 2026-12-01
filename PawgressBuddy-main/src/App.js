@@ -1,14 +1,18 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { initialTaskPool } from "./data";
 import { pickRandomTasks } from "./components/TodayTasks";
 import Navbar from "./components/Navbar";
 import HomePage from "./pages/HomePage";
+import TaskPoolPage from "./pages/TaskPoolPage";
 
 function App() {
   // ----- State -----
   const [view, setView] = useState("home"); // which page is showing (Tanesh)
-  const [pool] = useState(initialTaskPool); // all available tasks (Faris adds the setter later)
-  const [todayTasks, setTodayTasks] = useState(pickRandomTasks(initialTaskPool)); // today's 2 tasks (Aisyah)
+  const [pool, setPool] = useState(initialTaskPool); // all available tasks
+  const nextTaskId = useRef(
+    Math.max(0, ...initialTaskPool.map((task) => task.id)) + 1
+  );
+  const [todayTasks, setTodayTasks] = useState(() => pickRandomTasks(pool)); // today's picks from the task pool
   const [history, setHistory] = useState([]); // completed tasks (Aisyah)
   const [xp, setXp] = useState(0); // total XP earned
   const [day, setDay] = useState(1); // current day number (Aisyah)
@@ -38,6 +42,16 @@ function App() {
     setTodayTasks(pickRandomTasks(pool));
   }
 
+  function handleAddTask(task) {
+    const newTask = { ...task, id: nextTaskId.current };
+    nextTaskId.current += 1;
+    setPool((currentPool) => [...currentPool, newTask]);
+  }
+
+  function handleDeleteTask(id) {
+    setPool((currentPool) => currentPool.filter((task) => task.id !== id));
+  }
+
   // Remove a history entry: take back its XP (used by Undo now, History page later)
   function handleRemoveHistory(entryId) {
     const entry = history.find((h) => h.id === entryId);
@@ -51,8 +65,6 @@ function App() {
       );
     }
   }
-
-  // Faris will add: the add/remove task functions and the History page
 
   // ----- What is displayed -----
   return (
@@ -70,12 +82,21 @@ function App() {
           onUndoTask={handleUndoTask}
         />
       )}
+      {view === "pool" && (
+        <TaskPoolPage
+          pool={pool}
+          onAddTask={handleAddTask}
+          onDeleteTask={handleDeleteTask}
+        />
+      )}
 
-      <footer>
-        <button className="btn btn-ghost" onClick={handleNextDay}>
-          Demo: skip to next day
-        </button>
-      </footer>
+      {view === "home" && (
+        <footer>
+          <button className="btn btn-ghost" onClick={handleNextDay}>
+            Demo: skip to next day
+          </button>
+        </footer>
+      )}
     </div>
   );
 }
