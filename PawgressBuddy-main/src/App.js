@@ -4,6 +4,7 @@ import { pickRandomTasks } from "./components/TodayTasks";
 import Navbar from "./components/Navbar";
 import HomePage from "./pages/HomePage";
 import TaskPoolPage from "./pages/TaskPoolPage";
+import HistoryPage from "./pages/HistoryPage";
 
 function App() {
   // ----- State -----
@@ -89,6 +90,12 @@ function App() {
           onDeleteTask={handleDeleteTask}
         />
       )}
+      {view === "history" && (
+  <HistoryPage
+    history={history}
+    onRemoveHistory={handleRemoveHistory}
+  />
+)}
 
       {view === "home" && (
         <footer>

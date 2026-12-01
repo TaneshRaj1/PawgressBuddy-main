@@ -39,3 +39,17 @@ input,select{font:inherit;padding:9px;border:2px solid var(--ink);border-radius:
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 footer{margin-top:32px;text-align:center}
 .actions{display:flex;gap:10px;align-items:center}
+
+/* UI Polish & Student 3 Enhancements */
+.card{box-shadow:0 3px 0 rgba(42,40,80,.12);transition:transform .12s ease}
+.card:hover{transform:translateY(-1px)}
+.btn,.chip,.nav button{transition:background-color .15s ease,transform .1s ease}
+.btn:hover{opacity:.92}
+.btn:active,.chip:active,.nav button:active{transform:translateY(1px)}
+.btn-danger:hover{background:#ffe5ec;border-color:var(--err);color:var(--err)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:28px 0 12px}
+.section-head h2{margin:0}
+.pill-stat{font-size:.82rem;font-weight:600;background:var(--lcd);border:2px solid var(--ink);padding:3px 10px;border-radius:999px}
+.search-input{width:100%;margin-bottom:10px}
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
