@@ -38,3 +38,4 @@ input,select{font:inherit;padding:9px;border:2px solid var(--ink);border-radius:
 .empty{color:var(--muted)}.notice{margin-top:14px;font-weight:500}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 footer{margin-top:32px;text-align:center}
+.actions{display:flex;gap:10px;align-items:center}

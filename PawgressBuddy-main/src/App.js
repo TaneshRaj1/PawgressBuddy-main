@@ -1,46 +1,23 @@
 import React, { useState } from "react";
-import { initialTaskPool } from "./data";
-import { pickRandomTasks } from "./components/TodayTasks";
 import Navbar from "./components/Navbar";
-import HomePage from "./pages/HomePage";
-import TaskPoolPage from "./pages/TaskPoolPage";
-import HistoryPage from "./pages/HistoryPage";
+import PetDisplay from "./components/PetDisplay";
 
 function App() {
-  const [view, setView] = useState("home");
-  const [pool, setPool] = useState(initialTaskPool);
-  const [todayTasks, setTodayTasks] = useState(() => pickRandomTasks(initialTaskPool));
-  const [history, setHistory] = useState([]);
-  const [day, setDay] = useState(1);
+  // ----- State (Tanesh's part) -----
+  const [view, setView] = useState("home"); // which page is showing
+  const [xp] = useState(0); // total XP earned (Aisyah adds the setter when tasks work)
 
-  const xp = history.reduce((sum, h) => sum + h.exp, 0);
+  // Aisyah will add: today's tasks, history, day, and the complete/undo functions
+  // Faris will add: the task pool, and the add/remove functions
 
-  function handleCompleteTask(id) {
-    const task = todayTasks.find((t) => t.id === id);
-    setTodayTasks((tasks) =>
-      tasks.map((t) => (t.id === id ? { ...t, done: true } : t))
-    );
-    setHistory((h) => [
-      ...h,
-      { id: Date.now(), title: task.title, exp: task.exp, day: day },
-    ]);
-  }
-
-  function handleAddTask(task) {
-    setPool((p) => [...p, { ...task, id: Date.now() }]);
-  }
-
+  // ----- What is displayed -----
   return (
     <div className="app">
-      <h1>Pet Quest</h1>
+      <h1>Pawgress</h1>
       <Navbar view={view} onChangeView={setView} />
-      {view === "home" && (
-        <HomePage xp={xp} day={day} tasks={todayTasks} onCompleteTask={handleCompleteTask} />
-      )}
-      {view === "pool" && (
-        <TaskPoolPage pool={pool} onAddTask={handleAddTask} />
-      )}
-      {view === "history" && <HistoryPage history={history} />}
+
+      {/* Only the page matching "view" is shown */}
+      {view === "home" && <PetDisplay xp={xp} />}
     </div>
   );
 }

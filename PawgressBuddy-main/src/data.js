@@ -1,5 +1,7 @@
-export const HATCH_XP = 300;
+// Mock data (CA2: this will come from the database)
+export const HATCH_XP = 300; // XP needed for the egg to hatch
 
+// The pool of tasks. 2 random ones are picked each day.
 export const initialTaskPool = [
   { id: 1, title: "Drink 2 litres of water", category: "Health", exp: 50 },
   { id: 2, title: "Study for 30 minutes", category: "Study", exp: 60 },
