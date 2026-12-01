@@ -1,5 +1,5 @@
-// STUDENT 2
-function TaskCard({ task, onCompleteTask }) {
+// STUDENT 2 (Aisyah): one task in today's list
+function TaskCard({ task, onCompleteTask, onUndoTask }) {
   return (
     <li className={`card task ${task.done ? "task-done" : ""}`}>
       <div>
@@ -7,12 +7,22 @@ function TaskCard({ task, onCompleteTask }) {
         <span className="tag">{task.category}</span>{" "}
         <span className="xp">+{task.exp} XP</span>
       </div>
+
+      {/* Not done: Complete button. Done: tick and Undo button */}
       {task.done ? (
-        <span className="badge">Done ✓</span>
+        <div className="actions">
+          <span className="badge">Done ✓</span>
+          <button className="btn btn-ghost" onClick={() => onUndoTask(task.id)}>
+            Undo
+          </button>
+        </div>
       ) : (
-        <button className="btn" onClick={() => onCompleteTask(task.id)}>Complete</button>
+        <button className="btn" onClick={() => onCompleteTask(task.id)}>
+          Complete
+        </button>
       )}
     </li>
   );
 }
+
 export default TaskCard;
