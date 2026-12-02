@@ -104,7 +104,7 @@ It's in `src/data.js`. Right now it's just a list of 8 starter tasks and it live
 
 
 ## GitHub Insights (Commit Contribution)
-![GitHub contributions](screenShot/Contribution.png)
+![GitHub contributions](screenShot/contribution.png)
 
 ## Screenshots
 
